@@ -1,20 +1,21 @@
 class PostsController < ApplicationController
 
   def index
-    # find all Post rows
     @posts = Post.all
-    # render posts/index view
+    @user_name = params[:user_name]
   end
 
   def new
-    # render posts/new view with new Post form
+    @post = Post.new
   end
 
-  # def create
-  #   # start with a new Post
-  #   # assign user-entered form data to Post's columns
-  #   # save Post row
-  #   # redirect user
-  # end
+  def create
+    @post = Post.new
+    @post.author = params[:post][:author]
+    @post.image = params[:post][:image]
+    @post.body = params[:post][:body]
+    @post.save
+    redirect_to "/posts"
+  end
 
 end

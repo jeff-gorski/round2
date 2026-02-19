@@ -1,6 +1,8 @@
 <h1>New Post</h1>
 
 <form action="/posts" method="post">
-  <%# add form fields %>
+  <input type="text" name="post[author]" placeholder="Author">
+  <input type="text" name="post[image]" placeholder="Image URL">
+  <textarea name="post[body]" placeholder="Body"></textarea>
   <button>Submit</button>
 </form>

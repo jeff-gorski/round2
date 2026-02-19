@@ -11,4 +11,13 @@ Rails.application.routes.draw do
 
   resources "posts"
   # get("/posts", {:controller => "posts", :action => "index"})
+   
+  post "/likes" => "likes#create"
+
+  root "home#index"
+  get "/home" => "home#index"
+  post "/home" => "home#set_name"
+
+  post "/comments" => "comments#create"
+
 end
